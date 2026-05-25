@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - db_data:/app/data        # persist SQLite database
+    env_file:
+      - .env
+    restart: unless-stopped
+
+volumes:
+  db_data:
